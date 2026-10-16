@@ -24,7 +24,7 @@ import numpy as np
 
 
 class TTActionTimeline:
-    """Append-only source action queue with control-rate interpolation."""
+    """Source action queue with control-rate interpolation."""
 
     def __init__(self, source_hz: float = 15.0, control_hz: float = 100.0):
         self._source_hz = float(source_hz)
@@ -109,6 +109,71 @@ class TTActionTimeline:
             for action in chunk:
                 self._buffer.append(action.copy())
             return len(chunk)
+
+    def replace_queued_actions(
+        self,
+        expected_actions: np.ndarray,
+        replacement_actions: np.ndarray,
+    ) -> int:
+        """Atomically replace the exact unconsumed source queue.
+
+        TT-RTC temporal overlap revises future, not-yet-executed waypoints
+        while the control thread is consuming the committed prefix.  The
+        compare-and-replace guard prevents a response from overwriting a queue
+        that advanced or changed after it was inspected.
+        """
+
+        expected = np.asarray(expected_actions, dtype=np.float64)
+        replacement = np.asarray(replacement_actions, dtype=np.float64)
+        for name, actions in (
+            ("expected_actions", expected),
+            ("replacement_actions", replacement),
+        ):
+            if actions.ndim != 2:
+                raise ValueError(
+                    f"{name} must be 2D (T, D); got shape {actions.shape}"
+                )
+            if not bool(np.isfinite(actions).all()):
+                raise ValueError(f"{name} contains NaN or Inf")
+
+        with self._lock:
+            action_dim = self._action_dim
+            if action_dim is None:
+                candidate_dims = {
+                    int(actions.shape[1])
+                    for actions in (expected, replacement)
+                    if actions.shape[0]
+                }
+                if len(candidate_dims) > 1:
+                    raise ValueError("replacement action dimensions do not match")
+                if candidate_dims:
+                    action_dim = candidate_dims.pop()
+            for name, actions in (
+                ("expected_actions", expected),
+                ("replacement_actions", replacement),
+            ):
+                if action_dim is not None and actions.shape[1] != action_dim:
+                    raise ValueError(
+                        f"{name} action dimension must be {action_dim}; "
+                        f"got {actions.shape[1]}"
+                    )
+
+            current = (
+                np.stack(list(self._buffer), axis=0)
+                if self._buffer
+                else np.empty((0, action_dim or expected.shape[1]), dtype=np.float64)
+            )
+            if current.shape != expected.shape or not bool(
+                np.array_equal(current, expected)
+            ):
+                raise RuntimeError("queued actions changed before replacement")
+
+            self._buffer.clear()
+            for action in replacement:
+                self._buffer.append(action.copy())
+            if self._action_dim is None and action_dim is not None:
+                self._action_dim = action_dim
+            return len(replacement)
 
     def pop_action(self) -> Optional[np.ndarray]:
         """Return one interpolated command at the control clock."""

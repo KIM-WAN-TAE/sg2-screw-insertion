@@ -70,6 +70,23 @@ class TTActionTimelineTests(unittest.TestCase):
 
         np.testing.assert_allclose(timeline.pop_action(), np.asarray([10.0]))
 
+    def test_atomically_replaces_only_the_expected_future_queue(self) -> None:
+        timeline = TTActionTimeline(source_hz=15.0, control_hz=100.0)
+        source = np.arange(6, dtype=np.float64).reshape(6, 1)
+        timeline.push_actions(source)
+        timeline.pop_action()
+        expected = timeline.peek_actions()
+        replacement = np.arange(10, 15, dtype=np.float64).reshape(5, 1)
+
+        self.assertEqual(
+            timeline.replace_queued_actions(expected, replacement),
+            len(replacement),
+        )
+        np.testing.assert_array_equal(timeline.peek_actions(), replacement)
+
+        with self.assertRaisesRegex(RuntimeError, "changed"):
+            timeline.replace_queued_actions(expected, replacement)
+
     def test_late_refill_holds_then_resumes_without_skipping_actions(self) -> None:
         timeline = TTActionTimeline(source_hz=15.0, control_hz=100.0)
         timeline.push_actions(np.asarray([[0.0], [1.0]]))
