@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,55 @@ from main_runtime.tt_rtc_timeline import TTActionTimeline  # noqa: E402
 
 
 class TTActionTimelineTests(unittest.TestCase):
+    def test_preview_matches_future_output_without_consuming_prefix(self):
+        for hz in (100, 200):
+            timeline = TTActionTimeline(control_hz=hz)
+            source = np.column_stack((np.arange(32), np.arange(32) ** 2))
+            timeline.push_actions(source)
+            for _ in range(13):
+                timeline.pop_action()
+            prefix = timeline.peek_actions()
+            stats = timeline.timing_stats.copy()
+            current = timeline.last_action
+            np.testing.assert_allclose(timeline.preview_action(0), current)
+            preview = timeline.preview_action(.06)
+            np.testing.assert_array_equal(timeline.peek_actions(), prefix)
+            self.assertEqual(timeline.timing_stats, stats)
+            for _ in range(round(.06 * hz)):
+                future = timeline.pop_action()
+            np.testing.assert_allclose(preview, future, atol=1e-12)
+
+    def test_preview_clamps_tail_and_cannot_predict_after_clear(self):
+        timeline = TTActionTimeline()
+        self.assertIsNone(timeline.preview_action(.06))
+        timeline.push_actions(np.array([[1.], [2.]]))
+        timeline.pop_action()
+        np.testing.assert_array_equal(timeline.preview_action(10), [2.])
+        timeline.clear()
+        self.assertIsNone(timeline.preview_action(.06))
+        for invalid in (-1, float('nan'), float('inf')):
+            with self.assertRaises(ValueError):
+                timeline.preview_action(invalid)
+
+    def test_starvation_metrics_exclude_startup_and_reset_on_clear(self):
+        timeline = TTActionTimeline(source_hz=15, control_hz=15)
+        self.assertIsNone(timeline.pop_action())
+        self.assertEqual(timeline.timing_stats["underrun_ticks"], 0)
+        timeline.push_actions(np.array([[1.0]]))
+        timeline.pop_action()
+        with patch("main_runtime.tt_rtc_timeline.time.monotonic", return_value=10.0):
+            self.assertIsNone(timeline.pop_action())
+            self.assertIsNone(timeline.pop_action())
+        with patch("main_runtime.tt_rtc_timeline.time.monotonic", return_value=10.05):
+            timeline.push_actions(np.array([[2.0], [3.0]]))
+            timeline.pop_action()
+        stats = timeline.timing_stats
+        self.assertEqual(stats["underrun_events"], 1)
+        self.assertEqual(stats["underrun_ticks"], 2)
+        self.assertAlmostEqual(stats["max_underrun_s"], .05)
+        timeline.clear()
+        self.assertEqual(timeline.timing_stats["underrun_ticks"], 0)
+
     def test_keeps_source_prefix_while_outputting_at_control_rate(self) -> None:
         timeline = TTActionTimeline(source_hz=15.0, control_hz=100.0)
         source = np.arange(16, dtype=np.float64).reshape(16, 1)

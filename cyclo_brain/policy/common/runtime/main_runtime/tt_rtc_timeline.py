@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import collections
 import threading
+import time
 from fractions import Fraction
 from typing import Optional
 
@@ -47,6 +48,20 @@ class TTActionTimeline:
         self._last_output_action: Optional[np.ndarray] = None
         self._action_dim: Optional[int] = None
         self._lock = threading.Lock()
+        self._underrun_ticks = 0
+        self._underrun_events = 0
+        self._underrun_started_at = None
+        self._max_underrun_s = 0.0
+
+    @property
+    def timing_stats(self) -> dict:
+        """Measure starvation after startup, without logging on control ticks."""
+        with self._lock:
+            active_s = (0.0 if self._underrun_started_at is None else
+                        max(0.0, time.monotonic() - self._underrun_started_at))
+            return dict(underrun_ticks=self._underrun_ticks,
+                        underrun_events=self._underrun_events,
+                        max_underrun_s=max(self._max_underrun_s, active_s))
 
     @property
     def buffer_size(self) -> int:
@@ -78,6 +93,28 @@ class TTActionTimeline:
             if not actions:
                 return np.empty((0, self._action_dim or 0), dtype=np.float64)
             return np.stack([action.copy() for action in actions], axis=0)
+
+    def preview_action(self, delay_s: float) -> Optional[np.ndarray]:
+        """Sample committed future motion relative to the last output tick.
+
+        This is read-only: source phase, prefix and starvation counters do not
+        advance. At the queue tail clamp to its last known target; never
+        extrapolate an unavailable policy action. Used only by the explicitly
+        enabled arm trajectory conditioner, not by the policy prefix builder.
+        """
+        if not np.isfinite(delay_s) or delay_s < 0:
+            raise ValueError("preview delay must be finite and non-negative")
+        with self._lock:
+            if self._anchor is None or self._last_output_action is None:
+                return None
+            points = [self._anchor, *self._buffer]
+            phase = max(0, self._phase - self._phase_step) / self._phase_denominator
+            offset = min(phase + delay_s * self._source_hz, len(points) - 1)
+            index = int(offset)
+            if index >= len(points) - 1:
+                return points[-1].copy()
+            alpha = offset - index
+            return (1 - alpha) * points[index] + alpha * points[index + 1]
 
     def push_actions(
         self,
@@ -197,9 +234,18 @@ class TTActionTimeline:
                 if self._phase >= self._phase_denominator:
                     # Position controllers retain their last target; the
                     # caller sends idle (zero velocity) for Twist commands.
+                    self._underrun_ticks += 1
+                    if self._underrun_started_at is None:
+                        self._underrun_started_at = time.monotonic()
+                        self._underrun_events += 1
                     return None
                 output = self._anchor.copy()
 
+            if self._underrun_started_at is not None:
+                self._max_underrun_s = max(
+                    self._max_underrun_s, time.monotonic() - self._underrun_started_at,
+                )
+                self._underrun_started_at = None
             self._phase += self._phase_step
             self._last_output_action = np.asarray(output, dtype=np.float64).copy()
             return self._last_output_action.copy()
@@ -211,3 +257,7 @@ class TTActionTimeline:
             self._last_output_action = None
             self._action_dim = None
             self._phase = 0
+            self._underrun_ticks = 0
+            self._underrun_events = 0
+            self._underrun_started_at = None
+            self._max_underrun_s = 0.0
