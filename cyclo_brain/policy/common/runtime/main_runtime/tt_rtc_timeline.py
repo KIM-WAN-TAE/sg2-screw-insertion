@@ -216,22 +216,30 @@ class TTActionTimeline:
         """Return one interpolated command at the control clock."""
 
         with self._lock:
+            advanced_anchor = False
             if self._anchor is None:
                 if not self._buffer:
                     return None
                 self._anchor = self._buffer.popleft()
+                advanced_anchor = True
 
             # Advance only at the beginning of a control tick.  This keeps a
             # waypoint in the clean-prefix queue until its exact source time.
             while self._phase >= self._phase_denominator and self._buffer:
                 self._anchor = self._buffer.popleft()
                 self._phase -= self._phase_denominator
+                advanced_anchor = True
 
             if self._buffer:
                 alpha = self._phase / self._phase_denominator
                 output = (1.0 - alpha) * self._anchor + alpha * self._buffer[0]
             else:
-                if self._phase >= self._phase_denominator:
+                if not advanced_anchor:
+                    # No next endpoint exists. Count starvation immediately,
+                    # including holds shorter than one source interval. Never
+                    # advance interpolation phase while physically holding:
+                    # a late postfix must not jump partway into its first leg.
+                    self._phase = 0
                     # Position controllers retain their last target; the
                     # caller sends idle (zero velocity) for Twist commands.
                     self._underrun_ticks += 1
@@ -240,6 +248,9 @@ class TTActionTimeline:
                         self._underrun_events += 1
                     return None
                 output = self._anchor.copy()
+                # The final known endpoint is emitted once. Any fractional
+                # time beyond it cannot be executed without a next endpoint.
+                self._phase = 0
 
             if self._underrun_started_at is not None:
                 self._max_underrun_s = max(

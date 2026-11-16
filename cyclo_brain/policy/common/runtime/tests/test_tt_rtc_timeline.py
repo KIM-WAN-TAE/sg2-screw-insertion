@@ -18,6 +18,30 @@ from main_runtime.tt_rtc_timeline import TTActionTimeline  # noqa: E402
 
 
 class TTActionTimelineTests(unittest.TestCase):
+    def test_short_tail_starvation_is_counted_and_cannot_accumulate_phase(self):
+        # A six-step prefix ends at 400ms, but inference can return at 430ms.
+        # Previously those missing interpolation endpoints were emitted as
+        # repeated anchors, uncounted, then resumed partway through a segment.
+        for hz in (100, 200):
+            with self.subTest(hz=hz):
+                timeline = TTActionTimeline(control_hz=hz)
+                timeline.push_actions(np.arange(7, dtype=float)[:, None])
+                for _ in range(round(.4*hz)+1):
+                    timeline.pop_action()
+                np.testing.assert_allclose(timeline.last_action, [6.])
+                for _ in range(round(.03*hz)):
+                    self.assertIsNone(timeline.pop_action())
+                self.assertEqual(timeline.timing_stats['underrun_events'], 1)
+                self.assertEqual(timeline.timing_stats['underrun_ticks'], round(.03*hz))
+                timeline.push_actions(np.arange(7, 17, dtype=float)[:, None])
+                prefix = timeline.peek_actions()
+                out = [timeline.last_action]
+                out.extend(timeline.pop_action() for _ in range(round(.2*hz)))
+                steps = np.diff(np.asarray(out)[:, 0])
+                self.assertGreaterEqual(steps.min(), -1e-12)
+                self.assertLessEqual(steps.max(), 15/hz+1e-12)
+                np.testing.assert_array_equal(prefix, np.arange(7, 17)[:, None])
+
     def test_preview_matches_future_output_without_consuming_prefix(self):
         for hz in (100, 200):
             timeline = TTActionTimeline(control_hz=hz)
