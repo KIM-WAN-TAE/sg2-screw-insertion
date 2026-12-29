@@ -2,9 +2,15 @@
 
 # SG2 · 드릴 나사 삽입과 원격조작
 
-드릴 끝이 나사에 닿을 때 다음 정책 출력이 늦어지면 어떻게 해야 할까? SG2에서는 **정책이 늦어졌을 때 목표를 이어 가는 문제**와 **사람이 팔 제어를 넘겨받는 문제**를 분리했습니다.
+## 코드 개요
 
-저는 Mini Leader의 상대 자세 조작을 연결하고, 작업자가 개입할 때 이전 목표가 재생되지 않도록 전환 로직을 다뤘습니다. 정책 출력 쪽에서는 15 Hz 동작을 보간하면서 원래 동작 순서를 유지하는 코드를 수정했습니다. [팀의 실물 체결 실험](https://github.com/ROBOTIS-GIT/docs/pull/136)과 아래의 제어 주기 검증은 평가 범위가 다릅니다.
+SG2의 나사 체결 과정에서 15 Hz 정책 출력을 제어 주기에 맞게 보간합니다. 작업자가 Mini Leader로 개입하면 브리지가 기준 자세를 갱신하고 이전 목표가 다시 실행되지 않도록 처리합니다.
+
+**주요 기여** · 상대 자세 원격조작을 연결하고 예측이 늦을 때 마지막 목표에서 보간을 재개하도록 수정했습니다. [팀 실험](https://github.com/ROBOTIS-GIT/docs/pull/136)은 실제 체결 결과를, 아래 재생 코드는 명령의 시간 간격을 확인합니다.
+
+[`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
+
+[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
 ## System architecture
 
@@ -54,6 +60,37 @@ flowchart TB
 
 </details>
 
+## 빠른 실행
+
+<details>
+<summary>이 브랜치 내려받기</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/sg2-screw-insertion.git
+cd sg2-screw-insertion
+```
+
+</details>
+
+**Python 3.12 · NumPy** · 저장소 루트에서 실행합니다.
+
+```bash
+python3 -m pip install numpy
+python3 replay_timing.py
+```
+
+30 ms 공백이 100 Hz에서는 3틱, 200 Hz에서는 6틱입니다. 둘 다 지연 이벤트는 한 번입니다. 합성 신호 테스트입니다.
+
+### 실제 구동 조건과 순서
+
+ROS 2 작업 공간에 `ffw_bringup`, KDL 및 [패키지 의존성](waypoint_telep/package.xml)을 준비합니다. 아래 명령은 로봇 명령 발행을 끈 채 미리보기를 엽니다. 관절 경로 계산에는 로봇 상태와 TF가 필요합니다.
+
+```bash
+colcon build --packages-select waypoint_telep
+source install/setup.bash
+ros2 launch waypoint_telep waypoint_telep.launch.py publish_enabled:=false ui_host:=127.0.0.1
+```
+
 ## 작업 범위와 전체 코드 지도
 
 이 레포지토리는 waypoint 편집기만 설명하는 프로젝트가 아닙니다. SG2 작업의
@@ -76,11 +113,6 @@ flowchart TB
 ## 30 ms 늦게 도착하는 동작 재현
 
 Python 3.12와 NumPy만 사용합니다. 로봇으로 명령을 보내지 않습니다.
-
-```bash
-python3 -m pip install numpy
-python3 replay_timing.py
-```
 
 | 제어 주기 | 누락된 틱 | 지연 구간 | 재개 후 최대 변화량 |
 |---|---:|---:|---:|

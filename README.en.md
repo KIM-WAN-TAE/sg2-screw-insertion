@@ -2,9 +2,15 @@
 
 # SG2 · Screw insertion and operator intervention
 
-When the drill meets the screw, the next policy prediction can arrive late. I worked on two separate transitions. The controller must resume smoothly when a new action chunk arrives, and an operator taking over must start from the robot’s current pose.
+## Code overview
 
-I integrated relative control for the Mini Leader and updated the action timeline and waypoint interface. The [hardware study](https://github.com/ROBOTIS-GIT/docs/pull/136) reports team fastening results. This repository isolates command timing and operator handoff.
+SG2 combines learned control and Mini Leader teleoperation for screw insertion. The timeline resamples a 15 Hz policy at the controller rate. The bridge handles operator takeover and cancels stale targets before re-enabling control.
+
+**Contribution** · I integrated relative teleoperation and changed the timeline to resume from the held position when a prediction is late. The [hardware study](https://github.com/ROBOTIS-GIT/docs/pull/136) reports the team’s fastening results. The replay below measures command timing.
+
+[`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
+
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -54,6 +60,37 @@ flowchart TB
 
 </details>
 
+## Quick start
+
+<details>
+<summary>Get this branch</summary>
+
+```bash
+git clone --branch main --single-branch https://github.com/KIM-WAN-TAE/sg2-screw-insertion.git
+cd sg2-screw-insertion
+```
+
+</details>
+
+**Python 3.12 · NumPy** · From the repository root
+
+```bash
+python3 -m pip install numpy
+python3 replay_timing.py
+```
+
+The synthetic 30 ms gap produces three missing ticks at 100 Hz and six at 200 Hz. Both runs count one gap.
+
+### Run the full workflow
+
+Use a ROS 2 workspace with `ffw_bringup`, KDL and the dependencies listed in [package.xml](waypoint_telep/package.xml). This starts the local preview with publishing disabled. Joint planning needs the robot state and TF tree.
+
+```bash
+colcon build --packages-select waypoint_telep
+source install/setup.bash
+ros2 launch waypoint_telep waypoint_telep.launch.py publish_enabled:=false ui_host:=127.0.0.1
+```
+
 ## Full task scope and code map
 
 This repository documents more than the waypoint editor. The original SG2 work
@@ -76,11 +113,6 @@ The policy timeline interpolates queued actions. The teleoperation bridge checks
 ## Reproduce a 30 ms delay
 
 Run with Python 3.12 and NumPy. The replay uses two synthetic channels and opens no robot connection.
-
-```bash
-python3 -m pip install numpy
-python3 replay_timing.py
-```
 
 | Control rate | Missing ticks | Underrun events | Largest step on recovery |
 |---|---:|---:|---:|
