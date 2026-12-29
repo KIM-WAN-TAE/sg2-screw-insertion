@@ -1,0 +1,20 @@
+[
+  {
+    "repo": "https://github.com/KIM-WAN-TAE/ai_worker",
+    "branch": "rl_intern_sg2",
+    "commit": "14324daab8728bf873aaa8b9eb060738ddad14c9",
+    "paths": {
+      "waypoint_telep": "waypoint_telep",
+      "official_relative_teleop": "official_relative_teleop"
+    }
+  },
+  {
+    "repo": "https://github.com/KIM-WAN-TAE/cyclo_intelligence",
+    "branch": "feature/rl_playground_simplify",
+    "commit": "baab55c1799b48ff847c85696be0e37cc1ebeda4",
+    "paths": {
+      "cyclo_brain/policy/common/runtime/main_runtime/tt_rtc_timeline.py": "runtime/main_runtime/tt_rtc_timeline.py",
+      "cyclo_brain/policy/common/runtime/tests/test_tt_rtc_timeline.py": "runtime/tests/test_tt_rtc_timeline.py"
+    }
+  }
+]
