@@ -6,7 +6,43 @@ When the drill meets the screw, the next policy prediction can arrive late. I wo
 
 I integrated relative control for the Mini Leader and updated the action timeline and waypoint interface. The [hardware study](https://github.com/ROBOTIS-GIT/docs/pull/136) reports team fastening results. This repository isolates command timing and operator handoff.
 
-[![SG2 policy and teleoperation data flow](docs/architecture/system.svg)](docs/architecture/system.svg)
+## System architecture
+
+Policy targets and operator commands reach the upstream arbiter through separate paths. During a gap the timeline returns `None` and retains the last target for recovery.
+
+[![SG2 policy timing and intervention](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
+```mermaid
+flowchart TB
+    A(["TT-RTC policy · Action chunks · 15 Hz"])
+    B(["Mini Leader · Relative input · 50 Hz"])
+    C["TTActionTimeline · Source-rate queue · peek_actions"]
+    D["Relative controller · Pose mapping · QP solver"]
+    E{"pop_action() · Interpolate at 100 or 200 Hz"}
+    F{"CompatibilityBridge · Teleop selected · feedback &lt; 250 ms"}
+    G["Underrun · None · keep last_action"]
+    H["Policy targets · Control ticks"]
+    I["JointTrajectory · /intervention/teleop/arm_*"]
+    J["command_source_arbiter · AI Worker · validate and route"]
+    K(["Follower · Selected joint commands"])
+    A -->|"push_actions"| C
+    B -->|"pose delta"| D
+    C -->|"next tick"| E
+    D -->|"arm targets"| F
+    E -->|"empty"| G
+    E -->|"ready"| H
+    F -->|"on_output"| I
+    H -->|"policy"| J
+    I -->|"teleop"| J
+    J -->|"selected source"| K
+    G -.->|" resume on refill"| C
+    J -.->|" arbiter status"| F
+```
+
+</details>
 
 ## Full task scope and code map
 
@@ -25,11 +61,7 @@ policy timing, waypoint planning, and offline checks.
 | Learning and inference context | [Cyclo `feature/rl_playground_simplify`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify) | Connected TT-RTC inference, RLT training, and camera previews to the SG2 task flow |
 | Validation | [`runtime/tests/`](runtime/tests), [`waypoint_telep/test/`](waypoint_telep/test/), [`replay_timing.py`](replay_timing.py) | Tested the timeline, mock integration, path curves, UI, and 30 ms recovery without hardware |
 
-The complete flow is `command arbitration → policy/teleoperation selection →
-relative mapping → action-timeline interpolation → follower output → operator
-handoff or recovery`. The project is therefore about a safe control pipeline
-when policy delays and human intervention occur, not only about generating
-waypoints.
+The policy timeline interpolates queued actions. The teleoperation bridge checks the selected source and recent follower feedback. The upstream arbiter chooses which path may drive the follower.
 
 ## Reproduce a 30 ms delay
 

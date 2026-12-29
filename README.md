@@ -6,7 +6,43 @@
 
 저는 Mini Leader의 상대 자세 조작을 연결하고, 작업자가 개입할 때 이전 목표가 재생되지 않도록 전환 로직을 다뤘습니다. 정책 출력 쪽에서는 15 Hz 동작을 보간하면서 원래 동작 순서를 유지하는 코드를 수정했습니다. [팀의 실물 체결 실험](https://github.com/ROBOTIS-GIT/docs/pull/136)과 아래의 제어 주기 검증은 평가 범위가 다릅니다.
 
-[![SG2 policy and teleoperation data flow](docs/architecture/system.svg)](docs/architecture/system.svg)
+## System architecture
+
+Policy targets and operator commands reach the upstream arbiter through separate paths. During a gap the timeline returns `None` and retains the last target for recovery.
+
+[![SG2 policy timing and intervention](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>View the Mermaid diagram</summary>
+
+```mermaid
+flowchart TB
+    A(["TT-RTC policy · Action chunks · 15 Hz"])
+    B(["Mini Leader · Relative input · 50 Hz"])
+    C["TTActionTimeline · Source-rate queue · peek_actions"]
+    D["Relative controller · Pose mapping · QP solver"]
+    E{"pop_action() · Interpolate at 100 or 200 Hz"}
+    F{"CompatibilityBridge · Teleop selected · feedback &lt; 250 ms"}
+    G["Underrun · None · keep last_action"]
+    H["Policy targets · Control ticks"]
+    I["JointTrajectory · /intervention/teleop/arm_*"]
+    J["command_source_arbiter · AI Worker · validate and route"]
+    K(["Follower · Selected joint commands"])
+    A -->|"push_actions"| C
+    B -->|"pose delta"| D
+    C -->|"next tick"| E
+    D -->|"arm targets"| F
+    E -->|"empty"| G
+    E -->|"ready"| H
+    F -->|"on_output"| I
+    H -->|"policy"| J
+    I -->|"teleop"| J
+    J -->|"selected source"| K
+    G -.->|" resume on refill"| C
+    J -.->|" arbiter status"| F
+```
+
+</details>
 
 ## 작업 범위와 전체 코드 지도
 
@@ -25,10 +61,7 @@
 | 학습·추론 연계 | [Cyclo `feature/rl_playground_simplify`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify) | TT-RTC inference, RLT training, 카메라 preview를 SG2 작업의 상위 실행 흐름과 연결 |
 | 검증 | [`runtime/tests/`](runtime/tests), [`waypoint_telep/test/`](waypoint_telep/test/), [`replay_timing.py`](replay_timing.py) | 타임라인, mock integration, 경로 곡선, UI와 30 ms 지연 복구를 장비 없이 검사 |
 
-전체 흐름은 `명령 중재 → policy/teleop 선택 → 상대 좌표 변환 → action
-timeline 보간 → follower 출력 → operator handoff 또는 recovery`입니다. 따라서
-이 프로젝트의 핵심은 waypoint 생성 하나가 아니라, 정책 지연과 사람의 개입이
-동시에 발생해도 안전하게 제어권을 전환하는 전체 제어 파이프라인입니다.
+정책 타임라인은 대기 중인 동작을 보간합니다. 원격조작 브리지는 제어권과 팔로워 피드백의 유효 시간을 확인합니다. 두 경로 중 실제 팔로워를 구동할 입력은 상위 명령 중재기가 선택합니다.
 
 ## 30 ms 늦게 도착하는 동작 재현
 

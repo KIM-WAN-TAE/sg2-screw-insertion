@@ -1,96 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc">
-<title id="title">Keeping control during a late policy update</title><desc id="desc">The offline replay exercises the timeline without publishing commands.</desc>
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#cfdae9"/></pattern><pattern id="tech" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#31516d" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="716" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="1200" height="116" rx="0" fill="#10223c" stroke="none" stroke-width="1.5" />
-<rect x="0" y="0" width="9" height="116" rx="0" fill="#43dfbd" stroke="none" stroke-width="1.5" />
-<text x="40" y="37" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="17" fill="#76e5cf" font-weight="700" letter-spacing="1.6" text-anchor="start" data-limit="838">SG2   /   ROS 2   /   COMPONENT VIEW</text>
-<text x="38" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="37" fill="#ffffff" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="841">Keeping control during a late policy update</text>
-<g transform="translate(895 0)">
-<rect x="0" y="0" width="305" height="116" rx="0" fill="url(#tech)" stroke="none" stroke-width="1.5" />
-<path d="M45 99H264M59 93H121L114 78H66ZM76 74L103 27L128 37L104 76ZM132 18L202 42L198 60L122 39ZM205 58L216 70M189 77L215 62L237 77M189 77V89M237 77V89" fill="none" stroke="#74a6cd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<circle cx="90" cy="73" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="90" cy="73" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="117" cy="28" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="117" cy="28" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<circle cx="201" cy="50" r="13" fill="#10223c" stroke="#76e5cf" stroke-width="2.5"/>
-<circle cx="201" cy="50" r="4" fill="#76e5cf" stroke="none" stroke-width="2"/>
-<path d="M197 81L212 74L228 81V95L212 102L197 95ZM197 81L212 88L228 81M212 88V102" fill="none" stroke="#76e5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
+<title id="title">SG2 policy timing and intervention</title><desc id="desc">Policy targets and operator commands reach the upstream arbiter through separate paths. During a gap the timeline returns None and retains the last target for recovery.</desc>
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
+<path d="M265 96 L265 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="96" r="3.7" fill="#365573"/>
+<path d="M695 96 L695 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="96" r="3.7" fill="#365573"/>
+<path d="M265 236 L265 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="265" cy="236" r="3.7" fill="#365573"/>
+<path d="M695 236 L695 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="236" r="3.7" fill="#365573"/>
+<path d="M217 376 L217 384 Q217 396 205 396 L202 396 Q190 396 190 408 L190 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="217" cy="376" r="3.7" fill="#365573"/>
+<path d="M313 376 L313 384 Q313 396 325 396 L468 396 Q480 396 480 408 L480 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="313" cy="376" r="3.7" fill="#365573"/>
+<path d="M695 376 L695 398 Q695 410 707 410 L758 410 Q770 410 770 422 L770 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="695" cy="376" r="3.7" fill="#365573"/>
+<path d="M480 516 L480 552 Q480 564 468 564 L444 564 Q432 564 432 576 L432 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="516" r="3.7" fill="#365573"/>
+<path d="M770 516 L770 552 Q770 564 758 564 L540 564 Q528 564 528 576 L528 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="770" cy="516" r="3.7" fill="#365573"/>
+<path d="M480 656 L480 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
+<circle cx="480" cy="656" r="3.7" fill="#365573"/>
+<path d="M56 480 L34 480 Q22 480 22 468 L22 212 Q22 200 34 200 L74 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M80 200 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
+<circle cx="56" cy="480" r="3.7" fill="#365573"/>
+<path d="M708 620 L926 620 Q938 620 938 608 L938 352 Q938 340 926 340 L886 340" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M880 340 l11.0 -5.5 l0 11 Z" fill="#365573"/>
+<circle cx="708" cy="620" r="3.7" fill="#365573"/>
+<text x="334" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">push_actions</text>
+<text x="751" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pose delta</text>
+<text x="313" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">next tick</text>
+<text x="755" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">arm targets</text>
+<text x="190" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">empty</text>
+<text x="480" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">ready</text>
+<text x="732" y="400" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">on_output</text>
+<text x="480" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">policy</text>
+<text x="770" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">teleop</text>
+<text x="559" y="695" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">selected source</text>
+<text x="33" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 340)"> resume on refill</text>
+<text x="927" y="480" font-size="17" font-weight="700" fill="#365573" transform="rotate(-90 927 480)"> arbiter status</text>
+<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="89" y="24" width="352" height="72" rx="36"/>
 </g>
-<rect x="25" y="140" width="1150" height="207" rx="16" fill="#eaf2ff" stroke="#b2cef3" stroke-width="1.5" />
-<rect x="46" y="155" width="35" height="25" rx="6" fill="#1b5db3" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="173" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">01</text>
-<text x="93" y="174" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#1b5db3" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">LEARNED CONTROL · SOURCE CLOCK TO ROBOT CLOCK</text>
-<rect x="49" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(70 213) scale(0.9167)">
-<path d="M2 5h5v5H2ZM2 15h5v5H2ZM17 9h5v6h-5ZM7 7l10 4M7 17l10-4M12 5v14" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="58" font-size="21" font-weight="700" fill="#132f4b">TT-RTC policy</text>
+<text x="265" y="82" font-size="17.5" font-weight="400" fill="#284762">Action chunks · 15 Hz</text>
+<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="519" y="24" width="352" height="72" rx="36"/>
 </g>
-<text x="102" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">ACTION CHUNK</text>
-<text x="70" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">GR00T policy</text>
-<text x="70" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">15 Hz source actions</text>
-<rect x="449" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(470 213) scale(0.9167)">
-<path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 3" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="58" font-size="21" font-weight="700" fill="#132f4b">Mini Leader</text>
+<text x="695" y="82" font-size="17.5" font-weight="400" fill="#284762">Relative input · 50 Hz</text>
+<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="81" y="164" width="368" height="72" rx="9"/>
 </g>
-<text x="502" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">TTACTIONTIMELINE</text>
-<text x="470" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Interpolate targets</text>
-<text x="470" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Keep source prefix intact</text>
-<rect x="849" y="201" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="198" width="302" height="126" rx="12" fill="white" stroke="#b2cef3" stroke-width="1.8" />
-<g transform="translate(870 213) scale(0.9167)">
-<path d="M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" fill="none" stroke="#1b5db3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="198" font-size="21" font-weight="700" fill="#132f4b">TTActionTimeline</text>
+<text x="265" y="222" font-size="17.5" font-weight="400" fill="#284762">Source-rate queue · peek_actions</text>
+<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="511" y="164" width="368" height="72" rx="9" stroke-dasharray="6 4"/>
 </g>
-<text x="902" y="231" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#1b5db3" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">POLICY OUTPUT</text>
-<text x="870" y="266" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Control loop</text>
-<text x="870" y="299" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">100 or 200 Hz in tests</text>
-<rect x="25" y="426" width="1150" height="207" rx="16" fill="#e2f6f2" stroke="#9ad8cb" stroke-width="1.5" />
-<rect x="46" y="441" width="35" height="25" rx="6" fill="#007361" stroke="none" stroke-width="1.5" />
-<text x="63.5" y="459" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="16" fill="white" font-weight="700" letter-spacing="0" text-anchor="middle">02</text>
-<text x="93" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#007361" font-weight="700" letter-spacing="1.1" text-anchor="start" data-limit="830">OPERATOR INTERVENTION · SEPARATE COMMAND SOURCE</text>
-<rect x="49" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="49" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(70 499) scale(0.9167)">
-<path d="M3 21h11M6 20l1-4 5-6-4-3M12 20l-1-4 5-7-6-5M5 3h5v5H5ZM5 6H3v5l2 2m-2-2-2 2M10 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="198" font-size="21" font-weight="700" fill="#132f4b">Relative controller</text>
+<text x="695" y="222" font-size="17.5" font-weight="400" fill="#284762">Pose mapping · QP solver</text>
+<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M104 304 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
 </g>
-<text x="102" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">MINI LEADER</text>
-<text x="70" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Relative motion</text>
-<text x="70" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Capture enable-time pose</text>
-<rect x="449" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="449" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(470 499) scale(0.9167)">
-<path d="M3 12h5q4 0 4-4t4-4h5m-4-3 4 3-4 3M8 12q4 0 4 4t4 4h5m-4-3 4 3-4 3" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="265" y="338" font-size="21" font-weight="700" fill="#132f4b">pop_action()</text>
+<text x="265" y="362" font-size="17.5" font-weight="400" fill="#284762">Interpolate at 100 or 200 Hz</text>
+<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<path d="M534 304 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
 </g>
-<text x="502" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">COMPATIBILITY BRIDGE</text>
-<text x="470" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Gate arm commands</text>
-<text x="470" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">Cancel presets on reset</text>
-<rect x="849" y="487" width="302" height="126" rx="12" fill="#d5e0ec" stroke="none" stroke-width="1.5" />
-<rect x="849" y="484" width="302" height="126" rx="12" fill="white" stroke="#9ad8cb" stroke-width="1.8" />
-<g transform="translate(870 499) scale(0.9167)">
-<path d="M12 2l9 4v6q-1 7-9 10-8-3-9-10V6ZM7 12l3 3 7-7" fill="none" stroke="#007361" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+<text x="695" y="338" font-size="21" font-weight="700" fill="#132f4b">CompatibilityBridge</text>
+<text x="695" y="362" font-size="17.5" font-weight="400" fill="#284762">Teleop selected · feedback &lt; 250 ms</text>
+<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="56" y="444" width="268" height="72" rx="9"/>
 </g>
-<text x="902" y="517" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="15.5" fill="#007361" font-weight="700" letter-spacing="1" text-anchor="start" data-limit="231">COMMAND ARBITER</text>
-<text x="870" y="552" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" fill="#142c48" font-weight="700" letter-spacing="0" text-anchor="start" data-limit="265">Select active source</text>
-<text x="870" y="585" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="19" fill="#405573" font-weight="450" letter-spacing="0" text-anchor="start" data-limit="266">External AI Worker node</text>
-<path d="M351 261L447 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 261) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">tokens</text>
-<path d="M751 261L847 261" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 261) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">targets</text>
-<path d="M1000 326L1000 481" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(1000 481) rotate(90.0)" fill="#405573"/>
-<text x="1013" y="421.0" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17.5" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start" data-limit="168">policy commands</text>
-<path d="M351 547L447 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(447 547) rotate(0.0)" fill="#405573"/>
-<text x="400.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">via QP</text>
-<path d="M751 547L847 547" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(847 547) rotate(0.0)" fill="#405573"/>
-<text x="800.0" y="533" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#405573" font-weight="650" letter-spacing="0" text-anchor="middle" data-limit="96">teleop</text>
-<path d="M37 681L82 681" fill="none" stroke="#405573" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M0 0L-12 -6L-12 6Z" transform="translate(82 681) rotate(0.0)" fill="#405573"/>
-<text x="94" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="17" fill="#405573" font-weight="600" letter-spacing="0" text-anchor="start">Data / request</text>
-<text x="1164" y="687" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" fill="#142c48" font-weight="600" letter-spacing="0" text-anchor="end" data-limit="890">The offline replay exercises the timeline without publishing commands.</text>
-</svg>
+<text x="190" y="478" font-size="21" font-weight="700" fill="#132f4b">Underrun</text>
+<text x="190" y="502" font-size="17.5" font-weight="400" fill="#284762">None · keep last_action</text>
+<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="346" y="444" width="268" height="72" rx="9"/>
+</g>
+<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">Policy targets</text>
+<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">Control ticks</text>
+<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="636" y="444" width="268" height="72" rx="9"/>
+</g>
+<text x="770" y="478" font-size="21" font-weight="700" fill="#132f4b">JointTrajectory</text>
+<text x="770" y="502" font-size="17.5" font-weight="400" fill="#284762">/intervention/teleop/arm_*</text>
+<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="252" y="584" width="456" height="72" rx="9" stroke-dasharray="6 4"/>
+</g>
+<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">command_source_arbiter</text>
+<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">AI Worker · validate and route</text>
+<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
+<rect x="260" y="724" width="440" height="72" rx="36"/>
+</g>
+<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">Follower</text>
+<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">Selected joint commands</text>
+</g></svg>
