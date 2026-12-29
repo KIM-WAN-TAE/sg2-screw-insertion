@@ -1,0 +1,18 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install geometry test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pykdl python3-pytest python3-numpy
+      - name: Test the saved path and geometry
+        run: |
+          /usr/bin/python3 replay_timing.py
+          /usr/bin/python3 -m pytest -q waypoint_telep/test/test_curve_generator.py runtime/tests
