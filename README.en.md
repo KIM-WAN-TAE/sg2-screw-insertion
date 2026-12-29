@@ -2,13 +2,21 @@
 
 # SG2 · Screw insertion and operator intervention
 
-## Code overview
+## When to use it
 
-SG2 combines learned control and Mini Leader teleoperation for screw insertion. The timeline resamples a 15 Hz policy at the controller rate. The bridge handles operator takeover and cancels stale targets before re-enabling control.
+During screw insertion, the next motion prediction can arrive late just as the drill touches the screw. This code feeds a fast arm controller from a slower policy and lets an operator take over.
 
-**Contribution** · I integrated relative teleoperation and changed the timeline to resume from the held position when a prediction is late. The [hardware study](https://github.com/ROBOTIS-GIT/docs/pull/136) reports the team’s fastening results. The replay below measures command timing.
+> **Example** · A 100 Hz controller needs a target every 10 ms. A 30 ms delay leaves three ticks empty. Freezing the interpolation clock during that gap prevents a jump when the next prediction arrives.
 
-[`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Rate conversion](runtime/main_runtime/tt_rtc_timeline.py#L215-L262) | Interpolate between successive 15 Hz targets at each control tick. |
+| [Delay recovery](replay_timing.py#L7-L36) | If the next target is missing, `pop_action()` returns `None`. Position control holds the last target. The first resumed tick repeats it. |
+| [Operator takeover](official_relative_teleop/scripts/compatibility_bridge.py#L244-L322) | Use the measured arm pose as the reference when the operator intervenes and cancel stale commands. |
+
+**My contribution** · I integrated Mini Leader relative control and revised the recovery logic. The replay checks command continuity. The [team hardware study](https://github.com/ROBOTIS-GIT/docs/pull/136) measures fastening success.
 
 [Architecture](#system-architecture) · [Quick start](#quick-start)
 
@@ -57,6 +65,13 @@ flowchart TB
     G -.->|"resume when refilled"| C
     J -.->|"selected source"| F
 ```
+
+</details>
+
+<details>
+<summary>Source files</summary>
+
+[`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
 
 </details>
 

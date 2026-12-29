@@ -2,13 +2,21 @@
 
 # SG2 · 드릴 나사 삽입과 원격조작
 
-## 코드 개요
+## 언제 사용하나요?
 
-SG2의 나사 체결 과정에서 15 Hz 정책 출력을 제어 주기에 맞게 보간합니다. 작업자가 Mini Leader로 개입하면 브리지가 기준 자세를 갱신하고 이전 목표가 다시 실행되지 않도록 처리합니다.
+양팔 로봇으로 나사를 조일 때, 드릴이 나사에 닿는 순간 다음 동작 예측이 늦어질 수 있습니다. 이 코드는 느린 예측을 빠른 팔 제어 주기에 맞추고, 필요하면 작업자가 팔을 직접 조작할 수 있게 합니다.
 
-**주요 기여** · 상대 자세 원격조작을 연결하고 예측이 늦을 때 마지막 목표에서 보간을 재개하도록 수정했습니다. [팀 실험](https://github.com/ROBOTIS-GIT/docs/pull/136)은 실제 체결 결과를, 아래 재생 코드는 명령의 시간 간격을 확인합니다.
+> **예시** · 100 Hz 제어기는 10 ms마다 목표가 필요합니다. 예측이 30 ms 늦으면 세 번의 제어 주기가 비게 됩니다. 이때 보간 시간도 함께 멈춰야 새 목표를 받았을 때 팔이 앞으로 튀지 않습니다.
 
-[`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
+## 핵심 기능과 동작 원리
+
+| 기능별 코드 | 처리 방식과 결과 |
+| --- | --- |
+| [주기 변환](runtime/main_runtime/tt_rtc_timeline.py#L215-L262) | 15 Hz로 도착하는 두 목표 사이에서 현재 시점의 관절 목표를 계산합니다. |
+| [지연 복구](replay_timing.py#L7-L36) | 다음 목표가 없으면 `pop_action()`이 `None`을 반환합니다. 위치 제어기는 마지막 목표를 유지하고, 재개 첫 틱에도 같은 값을 씁니다. |
+| [제어권 전환](official_relative_teleop/scripts/compatibility_bridge.py#L244-L322) | 작업자가 개입할 때 현재 팔 자세를 기준으로 잡아 이전 자동 동작이 다시 실행되는 것을 막습니다. |
+
+**주요 기여** · Mini Leader 상대 조작을 연동하고 지연 복구 로직을 수정했습니다. 아래 재생 예제는 명령의 연속성을 확인합니다. [실물 체결 결과](https://github.com/ROBOTIS-GIT/docs/pull/136)는 팀의 별도 실험입니다.
 
 [아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
 
@@ -57,6 +65,13 @@ flowchart TB
     G -.->|"resume when refilled"| C
     J -.->|"selected source"| F
 ```
+
+</details>
+
+<details>
+<summary>Source files</summary>
+
+[`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
 
 </details>
 
