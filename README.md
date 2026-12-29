@@ -8,6 +8,28 @@
 
 [![SG2 policy and teleoperation data flow](docs/architecture/system.svg)](docs/architecture/system.svg)
 
+## 작업 범위와 전체 코드 지도
+
+이 레포지토리는 waypoint 편집기만 설명하는 프로젝트가 아닙니다. SG2 작업의
+원본 구현은 [AI Worker `rl_intern_sg2` 브랜치](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2)와
+[Cyclo Intelligence `feature/rl_playground_simplify` 브랜치](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify)에
+있으며, 이 레포지토리는 상대 텔레옵, 정책 타이밍, waypoint와 오프라인 검증을
+하나의 작업 흐름으로 정리한 포트폴리오 뷰입니다.
+
+| 영역 | 주요 코드 | 작업 내용 |
+|---|---|---|
+| 명령 중재·안전 복구 | [AI Worker `rl_intern_sg2`](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2) | 정책·텔레옵 명령 중재, camera zoom, watchdog recovery와 제어 진단을 SG2 작업에 맞게 수정 |
+| 상대 텔레옵 | [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py), [`official_relative_teleop/`](official_relative_teleop/) | Mini Leader의 상대 자세 입력을 follower 제어로 연결하고, 개입·취소·재활성화 순서를 관리 |
+| 정책 타임라인 | [`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py), [`replay_timing.py`](replay_timing.py) | 15 Hz policy chunk를 제어 주기로 보간하고, 지연·underrun 뒤 held target에서 안전하게 재개 |
+| waypoint 계획 | [`waypoint_telep/`](waypoint_telep/) | 접근 경로, 팔별 구간, 속도와 목표 시간을 편집하고 preview-only 실행 지원 |
+| 학습·추론 연계 | [Cyclo `feature/rl_playground_simplify`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify) | TT-RTC inference, RLT training, 카메라 preview를 SG2 작업의 상위 실행 흐름과 연결 |
+| 검증 | [`runtime/tests/`](runtime/tests), [`waypoint_telep/test/`](waypoint_telep/test/), [`replay_timing.py`](replay_timing.py) | 타임라인, mock integration, 경로 곡선, UI와 30 ms 지연 복구를 장비 없이 검사 |
+
+전체 흐름은 `명령 중재 → policy/teleop 선택 → 상대 좌표 변환 → action
+timeline 보간 → follower 출력 → operator handoff 또는 recovery`입니다. 따라서
+이 프로젝트의 핵심은 waypoint 생성 하나가 아니라, 정책 지연과 사람의 개입이
+동시에 발생해도 안전하게 제어권을 전환하는 전체 제어 파이프라인입니다.
+
 ## 30 ms 늦게 도착하는 동작 재현
 
 Python 3.12와 NumPy만 사용합니다. 로봇으로 명령을 보내지 않습니다.

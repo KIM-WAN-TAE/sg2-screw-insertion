@@ -8,6 +8,29 @@ I integrated relative control for the Mini Leader and updated the action timelin
 
 [![SG2 policy and teleoperation data flow](docs/architecture/system.svg)](docs/architecture/system.svg)
 
+## Full task scope and code map
+
+This repository documents more than the waypoint editor. The original SG2 work
+lives in the [AI Worker `rl_intern_sg2` branch](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2)
+and the [Cyclo Intelligence `feature/rl_playground_simplify` branch](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify).
+This repository presents the complete task flow across relative teleoperation,
+policy timing, waypoint planning, and offline checks.
+
+| Area | Main code | What I worked on |
+|---|---|---|
+| Command arbitration and recovery | [AI Worker `rl_intern_sg2`](https://github.com/KIM-WAN-TAE/ai_worker/tree/rl_intern_sg2) | Updated policy/teleoperation arbitration, camera zoom, watchdog recovery, and control diagnostics for SG2 |
+| Relative teleoperation | [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py), [`official_relative_teleop/`](official_relative_teleop/) | Connected Mini Leader relative poses to follower control and managed intervention, cancel, and re-enable order |
+| Policy timeline | [`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py), [`replay_timing.py`](replay_timing.py) | Interpolated 15 Hz policy chunks at the control rate and resumed safely from the held target after underruns |
+| Waypoint planning | [`waypoint_telep/`](waypoint_telep/) | Edited approach paths, arm-specific segments, speed, and target timing with preview-only execution |
+| Learning and inference context | [Cyclo `feature/rl_playground_simplify`](https://github.com/KIM-WAN-TAE/cyclo_intelligence/tree/feature/rl_playground_simplify) | Connected TT-RTC inference, RLT training, and camera previews to the SG2 task flow |
+| Validation | [`runtime/tests/`](runtime/tests), [`waypoint_telep/test/`](waypoint_telep/test/), [`replay_timing.py`](replay_timing.py) | Tested the timeline, mock integration, path curves, UI, and 30 ms recovery without hardware |
+
+The complete flow is `command arbitration → policy/teleoperation selection →
+relative mapping → action-timeline interpolation → follower output → operator
+handoff or recovery`. The project is therefore about a safe control pipeline
+when policy delays and human intervention occur, not only about generating
+waypoints.
+
 ## Reproduce a 30 ms delay
 
 Run with Python 3.12 and NumPy. The replay uses two synthetic channels and opens no robot connection.
