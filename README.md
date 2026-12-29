@@ -8,7 +8,7 @@
 
 ## System architecture
 
-Policy targets and operator commands reach the upstream arbiter through separate paths. During a gap the timeline returns `None` and retains the last target for recovery.
+**What happens when the next policy prediction is late?** Follow the policy on the left. An empty queue returns `None` and keeps the last target for a smooth restart. The operator takes a separate path on the right. The AI Worker arbiter selects which source can drive the follower.
 
 [![SG2 policy timing and intervention](docs/architecture/system.svg)](docs/architecture/system.svg)
 
@@ -19,27 +19,37 @@ Policy targets and operator commands reach the upstream arbiter through separate
 flowchart TB
     A(["TT-RTC policy · Action chunks · 15 Hz"])
     B(["Mini Leader · Relative input · 50 Hz"])
-    C["TTActionTimeline · Source-rate queue · peek_actions"]
-    D["Relative controller · Pose mapping · QP solver"]
-    E{"pop_action() · Interpolate at 100 or 200 Hz"}
-    F{"CompatibilityBridge · Teleop selected · feedback &lt; 250 ms"}
-    G["Underrun · None · keep last_action"]
-    H["Policy targets · Control ticks"]
+    C["TTActionTimeline · Keep the 15 Hz actions in a queue"]
+    D["Relative controller · Convert leader motion to arm targets"]
+    E{"pop_action() · Is a target ready at this control tick?"}
+    F{"CompatibilityBridge · Teleop active and feedback &lt; 250 ms old?"}
+    G(["Queue empty · Keep the last target"])
+    H["Policy targets · Interpolate at 100 or 200 Hz"]
     I["JointTrajectory · /intervention/teleop/arm_*"]
-    J["command_source_arbiter · AI Worker · validate and route"]
-    K(["Follower · Selected joint commands"])
+    J["command_source_arbiter · Check both sources and select one"]
+    K(["Follower arm · Execute the selected joint commands"])
+    classDef source fill:#f2f5f9,stroke:#728399,color:#2b435e,stroke-width:2px
+    class A,B source
+    classDef operation fill:#ebf4ff,stroke:#447bbc,color:#123f77,stroke-width:2px
+    class C,D,H,I,J operation
+    classDef decision fill:#fff5dc,stroke:#b7761a,color:#7a4505,stroke-width:2px
+    class E,F,G decision
+    classDef result fill:#e4f7f1,stroke:#238270,color:#085949,stroke-width:2px
+    class K result
+    classDef external stroke-dasharray:6 4
+    class D,J external
     A -->|"push_actions"| C
-    B -->|"pose delta"| D
+    B -->|"change in pose"| D
     C -->|"next tick"| E
     D -->|"arm targets"| F
     E -->|"empty"| G
     E -->|"ready"| H
-    F -->|"on_output"| I
+    F -->|"approved targets"| I
     H -->|"policy"| J
     I -->|"teleop"| J
     J -->|"selected source"| K
-    G -.->|" resume on refill"| C
-    J -.->|" arbiter status"| F
+    G -.->|"resume when refilled"| C
+    J -.->|"selected source"| F
 ```
 
 </details>

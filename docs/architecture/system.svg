@@ -1,108 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="title desc">
-<title id="title">SG2 policy timing and intervention</title><desc id="desc">Policy targets and operator commands reach the upstream arbiter through separate paths. During a gap the timeline returns None and retains the last target for recovery.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="876" viewBox="0 0 960 876" role="img" aria-labelledby="title desc">
+<title id="title">SG2 policy timing and intervention</title><desc id="desc">Follow the policy on the left. An empty queue returns None and keeps the last target for a smooth restart. The operator takes a separate path on the right. The AI Worker arbiter selects which source can drive the follower.</desc>
 <rect width="100%" height="100%" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Liberation Sans, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle">
-<path d="M265 96 L265 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="96" r="3.7" fill="#365573"/>
-<path d="M695 96 L695 157" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 163 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="96" r="3.7" fill="#365573"/>
-<path d="M265 236 L265 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M265 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="265" cy="236" r="3.7" fill="#365573"/>
-<path d="M695 236 L695 297" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M695 303 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="236" r="3.7" fill="#365573"/>
-<path d="M217 376 L217 384 Q217 396 205 396 L202 396 Q190 396 190 408 L190 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M190 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="217" cy="376" r="3.7" fill="#365573"/>
-<path d="M313 376 L313 384 Q313 396 325 396 L468 396 Q480 396 480 408 L480 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="313" cy="376" r="3.7" fill="#365573"/>
-<path d="M695 376 L695 398 Q695 410 707 410 L758 410 Q770 410 770 422 L770 437" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M770 443 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="695" cy="376" r="3.7" fill="#365573"/>
-<path d="M480 516 L480 552 Q480 564 468 564 L444 564 Q432 564 432 576 L432 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M432 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="516" r="3.7" fill="#365573"/>
-<path d="M770 516 L770 552 Q770 564 758 564 L540 564 Q528 564 528 576 L528 577" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M528 583 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="770" cy="516" r="3.7" fill="#365573"/>
-<path d="M480 656 L480 717" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<path d="M480 723 l-5.5 -11.0 l11 0 Z" fill="#365573"/>
-<circle cx="480" cy="656" r="3.7" fill="#365573"/>
-<path d="M56 480 L34 480 Q22 480 22 468 L22 212 Q22 200 34 200 L74 200" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M80 200 l-11.0 5.5 l0 -11 Z" fill="#365573"/>
-<circle cx="56" cy="480" r="3.7" fill="#365573"/>
-<path d="M708 620 L926 620 Q938 620 938 608 L938 352 Q938 340 926 340 L886 340" stroke="#365573" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
-<path d="M880 340 l11.0 -5.5 l0 11 Z" fill="#365573"/>
-<circle cx="708" cy="620" r="3.7" fill="#365573"/>
-<text x="334" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">push_actions</text>
-<text x="751" y="135" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">pose delta</text>
-<text x="313" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">next tick</text>
-<text x="755" y="275" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">arm targets</text>
-<text x="190" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">empty</text>
-<text x="480" y="423" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">ready</text>
-<text x="732" y="400" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">on_output</text>
-<text x="480" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">policy</text>
-<text x="770" y="542" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">teleop</text>
-<text x="559" y="695" font-size="17.5" font-weight="700" fill="#365573" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">selected source</text>
-<text x="33" y="340" font-size="17" font-weight="700" fill="#365573" transform="rotate(90 33 340)"> resume on refill</text>
-<text x="927" y="480" font-size="17" font-weight="700" fill="#365573" transform="rotate(-90 927 480)"> arbiter status</text>
-<g id="node-A" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="89" y="24" width="352" height="72" rx="36"/>
+<g id="key">
+<rect x="69" y="23" width="22" height="16" rx="8" fill="#728399"/>
+<text x="125.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Input</text>
+<rect x="178" y="23" width="22" height="16" rx="3" fill="#447bbc"/>
+<text x="246.0" y="37" font-size="17" font-weight="700" fill="#123f77">Process</text>
+<path d="M310 31 l6 -8 h12 l6 8 -6 8 h-12 Z" fill="#b7761a"/>
+<text x="418.5" y="37" font-size="17" font-weight="700" fill="#7a4505">Check / exception</text>
+<rect x="523" y="23" width="22" height="16" rx="8" fill="#238270"/>
+<text x="586.0" y="37" font-size="17" font-weight="700" fill="#085949">Output</text>
+<path d="M640 31 h27" stroke="#425c75" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M672 31 l-8 -5 v10 Z" fill="#425c75"/>
+<text x="720.0" y="37" font-size="17" font-weight="700" fill="#2b435e">Feedback</text>
+<rect x="790" y="23" width="24" height="16" rx="3" stroke="#447bbc" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+<text x="859.5" y="37" font-size="17" font-weight="700" fill="#123f77">External</text>
+</g><path d="M32 60 H928" stroke="#d7e1eb" stroke-width="1.4"/>
+<path d="M265 152 L265 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="152" r="3.7" fill="#425c75"/>
+<path d="M695 152 L695 213" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 219 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="152" r="3.7" fill="#425c75"/>
+<path d="M265 292 L265 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M265 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="265" cy="292" r="3.7" fill="#425c75"/>
+<path d="M695 292 L695 353" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M695 359 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="292" r="3.7" fill="#425c75"/>
+<path d="M217 432 L217 440 Q217 452 205 452 L202 452 Q190 452 190 464 L190 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M190 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="217" cy="432" r="3.7" fill="#425c75"/>
+<path d="M313 432 L313 440 Q313 452 325 452 L468 452 Q480 452 480 464 L480 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="313" cy="432" r="3.7" fill="#425c75"/>
+<path d="M695 432 L695 454 Q695 466 707 466 L758 466 Q770 466 770 478 L770 493" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M770 499 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="695" cy="432" r="3.7" fill="#425c75"/>
+<path d="M480 572 L480 608 Q480 620 468 620 L444 620 Q432 620 432 632 L432 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M432 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="572" r="3.7" fill="#425c75"/>
+<path d="M770 572 L770 608 Q770 620 758 620 L540 620 Q528 620 528 632 L528 633" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M528 639 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="770" cy="572" r="3.7" fill="#425c75"/>
+<path d="M480 712 L480 773" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<path d="M480 779 l-5.5 -11.0 l11 0 Z" fill="#425c75"/>
+<circle cx="480" cy="712" r="3.7" fill="#425c75"/>
+<path d="M64 536 L34 536 Q22 536 22 524 L22 268 Q22 256 34 256 L74 256" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M80 256 l-11.0 5.5 l0 -11 Z" fill="#425c75"/>
+<circle cx="64" cy="536" r="3.7" fill="#425c75"/>
+<path d="M708 676 L926 676 Q938 676 938 664 L938 408 Q938 396 926 396 L886 396" stroke="#425c75" stroke-width="2.4" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<path d="M880 396 l11.0 -5.5 l0 11 Z" fill="#425c75"/>
+<circle cx="708" cy="676" r="3.7" fill="#425c75"/>
+<text x="334" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">push_actions</text>
+<text x="771" y="191" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">change in pose</text>
+<text x="313" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">next tick</text>
+<text x="755" y="331" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">arm targets</text>
+<text x="190" y="479" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">empty</text>
+<text x="480" y="479" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">ready</text>
+<text x="732" y="456" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">approved targets</text>
+<text x="480" y="598" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">policy</text>
+<text x="770" y="598" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">teleop</text>
+<text x="559" y="751" font-size="17.5" font-weight="700" fill="#425c75" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke">selected source</text>
+<text x="33" y="396" font-size="17" font-weight="700" fill="#425c75" transform="rotate(90 33 396)">resume when refilled</text>
+<text x="927" y="536" font-size="17" font-weight="700" fill="#425c75" transform="rotate(-90 927 536)">selected source</text>
+<g id="node-A" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="89" y="80" width="352" height="72" rx="36"/>
 </g>
-<text x="265" y="58" font-size="21" font-weight="700" fill="#132f4b">TT-RTC policy</text>
-<text x="265" y="82" font-size="17.5" font-weight="400" fill="#284762">Action chunks · 15 Hz</text>
-<g id="node-B" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="519" y="24" width="352" height="72" rx="36"/>
+<text x="265" y="114" font-size="21" font-weight="700" fill="#2b435e">TT-RTC policy</text>
+<text x="265" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Action chunks · 15 Hz</text>
+<g id="node-B" fill="#f2f5f9" stroke="#728399" stroke-width="1.8">
+<rect x="519" y="80" width="352" height="72" rx="36"/>
 </g>
-<text x="695" y="58" font-size="21" font-weight="700" fill="#132f4b">Mini Leader</text>
-<text x="695" y="82" font-size="17.5" font-weight="400" fill="#284762">Relative input · 50 Hz</text>
-<g id="node-C" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="81" y="164" width="368" height="72" rx="9"/>
+<text x="695" y="114" font-size="21" font-weight="700" fill="#2b435e">Mini Leader</text>
+<text x="695" y="138" font-size="17.5" font-weight="400" fill="#2b435e">Relative input · 50 Hz</text>
+<g id="node-C" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="81" y="220" width="368" height="72" rx="9"/>
 </g>
-<text x="265" y="198" font-size="21" font-weight="700" fill="#132f4b">TTActionTimeline</text>
-<text x="265" y="222" font-size="17.5" font-weight="400" fill="#284762">Source-rate queue · peek_actions</text>
-<g id="node-D" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="511" y="164" width="368" height="72" rx="9" stroke-dasharray="6 4"/>
+<text x="265" y="254" font-size="21" font-weight="700" fill="#123f77">TTActionTimeline</text>
+<text x="265" y="278" font-size="17.5" font-weight="400" fill="#123f77">Keep the 15 Hz actions in a queue</text>
+<g id="node-D" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="511" y="220" width="368" height="72" rx="9" stroke-dasharray="6 4"/>
 </g>
-<text x="695" y="198" font-size="21" font-weight="700" fill="#132f4b">Relative controller</text>
-<text x="695" y="222" font-size="17.5" font-weight="400" fill="#284762">Pose mapping · QP solver</text>
-<g id="node-E" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M104 304 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
+<text x="695" y="254" font-size="21" font-weight="700" fill="#123f77">Relative controller</text>
+<text x="695" y="278" font-size="17.5" font-weight="400" fill="#123f77">Convert leader motion to arm targets</text>
+<g id="node-E" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M104 360 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
 </g>
-<text x="265" y="338" font-size="21" font-weight="700" fill="#132f4b">pop_action()</text>
-<text x="265" y="362" font-size="17.5" font-weight="400" fill="#284762">Interpolate at 100 or 200 Hz</text>
-<g id="node-F" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<path d="M534 304 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
+<text x="265" y="394" font-size="21" font-weight="700" fill="#7a4505">pop_action()</text>
+<text x="265" y="418" font-size="17.5" font-weight="400" fill="#7a4505">Is a target ready at this control tick?</text>
+<g id="node-F" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<path d="M534 360 h322 l23 36 -23 36 h-322 l-23 -36 Z"/>
 </g>
-<text x="695" y="338" font-size="21" font-weight="700" fill="#132f4b">CompatibilityBridge</text>
-<text x="695" y="362" font-size="17.5" font-weight="400" fill="#284762">Teleop selected · feedback &lt; 250 ms</text>
-<g id="node-G" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="56" y="444" width="268" height="72" rx="9"/>
+<text x="695" y="394" font-size="21" font-weight="700" fill="#7a4505">CompatibilityBridge</text>
+<text x="695" y="418" font-size="16.7" font-weight="400" fill="#7a4505">Teleop active and feedback &lt; 250 ms old?</text>
+<g id="node-G" fill="#fff5dc" stroke="#b7761a" stroke-width="1.8">
+<rect x="64" y="500" width="252" height="72" rx="36"/>
 </g>
-<text x="190" y="478" font-size="21" font-weight="700" fill="#132f4b">Underrun</text>
-<text x="190" y="502" font-size="17.5" font-weight="400" fill="#284762">None · keep last_action</text>
-<g id="node-H" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="346" y="444" width="268" height="72" rx="9"/>
+<text x="190" y="534" font-size="21" font-weight="700" fill="#7a4505">Queue empty</text>
+<text x="190" y="558" font-size="17.5" font-weight="400" fill="#7a4505">Keep the last target</text>
+<g id="node-H" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="346" y="500" width="268" height="72" rx="9"/>
 </g>
-<text x="480" y="478" font-size="21" font-weight="700" fill="#132f4b">Policy targets</text>
-<text x="480" y="502" font-size="17.5" font-weight="400" fill="#284762">Control ticks</text>
-<g id="node-I" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="636" y="444" width="268" height="72" rx="9"/>
+<text x="480" y="534" font-size="21" font-weight="700" fill="#123f77">Policy targets</text>
+<text x="480" y="558" font-size="17.5" font-weight="400" fill="#123f77">Interpolate at 100 or 200 Hz</text>
+<g id="node-I" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="636" y="500" width="268" height="72" rx="9"/>
 </g>
-<text x="770" y="478" font-size="21" font-weight="700" fill="#132f4b">JointTrajectory</text>
-<text x="770" y="502" font-size="17.5" font-weight="400" fill="#284762">/intervention/teleop/arm_*</text>
-<g id="node-J" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="252" y="584" width="456" height="72" rx="9" stroke-dasharray="6 4"/>
+<text x="770" y="534" font-size="21" font-weight="700" fill="#123f77">JointTrajectory</text>
+<text x="770" y="558" font-size="17.5" font-weight="400" fill="#123f77">/intervention/teleop/arm_*</text>
+<g id="node-J" fill="#ebf4ff" stroke="#447bbc" stroke-width="1.8">
+<rect x="252" y="640" width="456" height="72" rx="9" stroke-dasharray="6 4"/>
 </g>
-<text x="480" y="618" font-size="21" font-weight="700" fill="#132f4b">command_source_arbiter</text>
-<text x="480" y="642" font-size="17.5" font-weight="400" fill="#284762">AI Worker · validate and route</text>
-<g id="node-K" fill="#f4f7fb" stroke="#365573" stroke-width="1.8">
-<rect x="260" y="724" width="440" height="72" rx="36"/>
+<text x="480" y="674" font-size="21" font-weight="700" fill="#123f77">command_source_arbiter</text>
+<text x="480" y="698" font-size="17.5" font-weight="400" fill="#123f77">Check both sources and select one</text>
+<g id="node-K" fill="#e4f7f1" stroke="#238270" stroke-width="1.8">
+<rect x="260" y="780" width="440" height="72" rx="36"/>
 </g>
-<text x="480" y="758" font-size="21" font-weight="700" fill="#132f4b">Follower</text>
-<text x="480" y="782" font-size="17.5" font-weight="400" fill="#284762">Selected joint commands</text>
+<text x="480" y="814" font-size="21" font-weight="700" fill="#085949">Follower arm</text>
+<text x="480" y="838" font-size="17.5" font-weight="400" fill="#085949">Execute the selected joint commands</text>
 </g></svg>
