@@ -24,9 +24,9 @@ During screw insertion, the next motion prediction can arrive late just as the d
 
 [한국어](README.md#시스템-아키텍처) · **English**
 
-The policy and operator each produce joint targets. Timing and source selection are separate decisions, so a late prediction or a takeover need not replay a stale command.
+When a prediction arrives late, **interpolation pauses and resumes at the last target**. On manual takeover, the bridge uses the arm’s measured pose as its reference. The arbiter forwards commands from only the selected source.
 
-[![SG2 · Who controls the robot arms?](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![SG2 · Switching between policy and operator control](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>

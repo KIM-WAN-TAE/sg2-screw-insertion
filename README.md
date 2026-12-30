@@ -26,9 +26,9 @@
 
 **한국어** · [English](README.en.md#system-architecture)
 
-자동 제어와 작업자의 수동 조작은 각각 관절 목표를 만듭니다. 제어 주기를 맞추는 일과 두 입력 중 하나를 선택하는 일을 분리해, 예측이 늦거나 작업자가 개입해도 이전 명령이 갑자기 재생되지 않게 합니다.
+자동 제어는 예측이 늦으면 **마지막 관절 목표에서 보간을 멈추고 같은 값에서 재개**합니다. 작업자가 개입하면 현재 팔 자세를 기준으로 수동 목표를 다시 계산합니다. 두 경로 중 중재기가 선택한 명령만 팔에 전달됩니다.
 
-[![SG2 · 로봇 팔은 누구의 명령을 따를까?](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![SG2 · 자동 제어와 수동 개입의 전환](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>
