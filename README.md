@@ -18,16 +18,25 @@
 
 **주요 기여** · Mini Leader 상대 조작을 연동하고 지연 복구 로직을 수정했습니다. 아래 재생 예제는 명령의 연속성을 확인합니다. [실물 체결 결과](https://github.com/ROBOTIS-GIT/docs/pull/136)는 팀의 별도 실험입니다.
 
-[아키텍처](#system-architecture) · [빠른 실행](#빠른-실행)
+[아키텍처](#시스템-아키텍처) · [빠른 실행](#빠른-실행)
 
-## System architecture
+<a name="system-architecture"></a>
 
-**What happens when the next policy prediction is late?** Follow the policy on the left. An empty queue returns `None` and keeps the last target for a smooth restart. The operator takes a separate path on the right. The AI Worker arbiter selects which source can drive the follower.
+## 시스템 아키텍처
 
-[![SG2 policy timing and intervention](docs/architecture/system.svg)](docs/architecture/system.svg)
+**한국어** · [English](README.en.md#system-architecture)
+
+자동 제어와 작업자의 수동 조작은 각각 관절 목표를 만듭니다. 제어 주기를 맞추는 일과 두 입력 중 하나를 선택하는 일을 분리해, 예측이 늦거나 작업자가 개입해도 이전 명령이 갑자기 재생되지 않게 합니다.
+
+1. **자동 제어** · 정책이 15 Hz 기준으로 예측한 동작 묶음을 큐에 넣습니다. `pop_action()`은 이웃한 두 목표 사이를 보간해 100 Hz 또는 200 Hz 제어 시점의 값을 꺼냅니다.
+2. **지연 복구** · 다음 목표가 없으면 새 값을 만들지 않고 `None`을 반환합니다. 제어기는 마지막 목표를 유지합니다. 큐가 채워져도 첫 주기에는 그 값을 한 번 더 써서 건너뛴 시간만큼 팔이 튀지 않게 합니다.
+3. **수동 개입** · Mini Leader의 상대 움직임을 양팔 목표로 바꿉니다. 브리지는 선택된 제어원과 피드백 시각을 확인하고, 대기 중에는 250 ms 이내에 받은 실제 관절값으로 기준을 갱신합니다.
+4. **실행과 피드백** · AI Worker의 중재기가 선택한 한쪽 명령만 팔로워로 보냅니다. 선택 상태는 브리지로 돌아옵니다. 아래 재생 검사는 자동 경로의 시간 연속성만 확인합니다.
+
+[![SG2 · 드릴 나사 삽입과 원격조작 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
-<summary>View the Mermaid diagram</summary>
+<summary>Mermaid 구조도 보기</summary>
 
 ```mermaid
 flowchart TB
@@ -69,7 +78,7 @@ flowchart TB
 </details>
 
 <details>
-<summary>Source files</summary>
+<summary>관련 소스와 인터페이스</summary>
 
 [`tt_rtc_timeline.py`](runtime/main_runtime/tt_rtc_timeline.py) · [`replay_timing.py`](replay_timing.py) · [`compatibility_bridge.py`](official_relative_teleop/scripts/compatibility_bridge.py)
 

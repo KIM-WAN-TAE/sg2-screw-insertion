@@ -22,7 +22,14 @@ During screw insertion, the next motion prediction can arrive late just as the d
 
 ## System architecture
 
-**What happens when the next policy prediction is late?** Follow the policy on the left. An empty queue returns `None` and keeps the last target for a smooth restart. The operator takes a separate path on the right. The AI Worker arbiter selects which source can drive the follower.
+[한국어](README.md#시스템-아키텍처) · **English**
+
+The policy and operator each produce joint targets. Timing and source selection are separate decisions, so a late prediction or a takeover need not replay a stale command.
+
+1. **Schedule policy actions** · Queue action chunks sampled at 15 Hz. At each 100 or 200 Hz control tick, `pop_action()` interpolates between two neighboring targets.
+2. **Recover from a delay** · Without the next endpoint the timeline returns `None`. The controller holds its last target. The first tick after refill repeats that target instead of jumping ahead by the elapsed delay.
+3. **Handle takeover** · Convert relative Mini Leader motion to arm targets. The bridge checks source selection and feedback age. In standby it refreshes the reference from joint feedback less than 250 ms old.
+4. **Route the command** · The AI Worker arbiter forwards one selected source to the follower and reports the selection back to the bridge. The standalone replay tests timing continuity on the policy path only.
 
 [![SG2 policy timing and intervention](docs/architecture/system.svg)](docs/architecture/system.svg)
 
