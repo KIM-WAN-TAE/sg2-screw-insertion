@@ -28,15 +28,20 @@
 
 자동 제어와 작업자의 수동 조작은 각각 관절 목표를 만듭니다. 제어 주기를 맞추는 일과 두 입력 중 하나를 선택하는 일을 분리해, 예측이 늦거나 작업자가 개입해도 이전 명령이 갑자기 재생되지 않게 합니다.
 
+[![SG2 · 로봇 팔은 누구의 명령을 따를까?](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+
+<details>
+<summary>단계별 동작 설명</summary>
+
 1. **자동 제어** · 정책이 15 Hz 기준으로 예측한 동작 묶음을 큐에 넣습니다. `pop_action()`은 이웃한 두 목표 사이를 보간해 100 Hz 또는 200 Hz 제어 시점의 값을 꺼냅니다.
 2. **지연 복구** · 다음 목표가 없으면 새 값을 만들지 않고 `None`을 반환합니다. 제어기는 마지막 목표를 유지합니다. 큐가 채워져도 첫 주기에는 그 값을 한 번 더 써서 건너뛴 시간만큼 팔이 튀지 않게 합니다.
 3. **수동 개입** · Mini Leader의 상대 움직임을 양팔 목표로 바꿉니다. 브리지는 선택된 제어원과 피드백 시각을 확인하고, 대기 중에는 250 ms 이내에 받은 실제 관절값으로 기준을 갱신합니다.
 4. **실행과 피드백** · AI Worker의 중재기가 선택한 한쪽 명령만 팔로워로 보냅니다. 선택 상태는 브리지로 돌아옵니다. 아래 재생 검사는 자동 경로의 시간 연속성만 확인합니다.
 
-[![SG2 · 드릴 나사 삽입과 원격조작 시스템 구성과 데이터 흐름](docs/architecture/system.svg)](docs/architecture/system.svg)
+</details>
 
 <details>
-<summary>Mermaid 구조도 보기</summary>
+<summary>세부 처리 흐름 보기 · Mermaid</summary>
 
 ```mermaid
 flowchart TB
